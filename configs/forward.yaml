@@ -1,0 +1,18 @@
+diffusion:
+  steps: 256
+  rho: 3.0
+guidance:
+  updates_per_step: 4
+  learning_rate: 0.015
+  pde_weight: 0.005
+  pde_points: 256
+  chunk_size: 256
+  family_overrides:
+    cubic_reaction: 0.010
+    quadratic_cubic_reaction: 0.010
+refinement:
+  updates: 200
+  learning_rate: 0.01
+  pde_weight: 0.0001
+  pde_points: 512
+  chunk_size: 256

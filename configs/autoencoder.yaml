@@ -1,0 +1,54 @@
+model_config:
+  grid_x: 256
+  grid_y: 256
+  patch_x: 8
+  patch_y: 8
+  regions_x: 16
+  regions_y: 16
+  latent_dim: 32
+  width: 160
+  heads: 8
+  encoder_depth: 4
+  stem_hidden: 32
+  decoder_self_depth: 1
+  decoder_cross_depth: 2
+  decoder_grid_x: 64
+  decoder_grid_y: 64
+  bandwidth_x_cells: 1.0
+  bandwidth_y_cells: 1.0
+  position_frequencies: 6
+  layernorm_eps: 1.0e-5
+
+training:
+  seed: 12345
+  epochs: 120
+  global_batch: 16
+  microbatch: 4
+  workers: 1
+  learning_rate: 5.0e-5
+  slow_end_epoch: 80
+  slow_end_lr: 4.5e-5
+  decay_end_epoch: 100
+  min_learning_rate: 5.0e-6
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  queries: 512
+  relative_weight: 0.1
+  fd_first_weight: 0.01
+  fd_second_weight: 0.001
+  fd_floor_fraction: 1.0e-4
+  gradient_weight: 0.03
+  physics_weight: 0.01
+  derivative_points: 128
+  derivative_every: 4
+  # The initial field-only period and the derivative ramp count optimizer updates.
+  warmup_steps: 2000
+  ramp_steps: 4000
+  validate_every: 5
+  validation_per_family: 30
+  validation_queries: 512
+  validation_derivative_points: 256
+  validation_chunk: 32
+  field_guard: 1.2
+  checkpoint_every_steps: 250
+  log_every_steps: 50

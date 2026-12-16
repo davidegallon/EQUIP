@@ -1,0 +1,36 @@
+seed: 20261215
+grid_size: 256
+family_counts:
+  poisson: 10000
+  helmholtz: 20000
+  advection_diffusion: 20000
+  cubic_reaction: 20000
+  quadratic_cubic_reaction: 20000
+  nonlinear_advection: 10000
+split_fractions: [0.90, 0.05, 0.05]
+isotropic_fraction: 0.25
+linear_diffusion: [0.5, 1.5]
+helmholtz:
+  wavenumber: [1.0, 7.0]
+  gap_per_k: 1.5
+  fixed_fraction: 0.10
+advection:
+  diffusion: [0.02, 0.05]
+  speed: [0.25, 1.0]
+  min_layer_intervals: 6
+  linear_reaction: [0.0, 2.0]
+reaction:
+  diffusion: [0.001, 0.05]
+  linear: [0.1, 10.0]
+  cubic: [1.0, 30.0]
+  negative_fraction: 0.20
+  negative_limit: 0.90
+  quadratic_factor: 0.80
+zero_linear_probability: 0.20
+validation:
+  spectral_modes: [256, 512, 1024]
+  fd_nodes: [256, 511]
+  fem_cells: [64, 128, 256, 512]
+  audits_per_family: 20
+  field_tolerance: 0.001
+  gradient_tolerance: 0.01

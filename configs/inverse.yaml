@@ -1,0 +1,15 @@
+diffusion:
+  steps: 256
+  rho: 3.0
+guidance:
+  updates_per_step: 4
+  learning_rate: 0.05
+  pde_weight: 0.0005
+  pde_points: 256
+  chunk_size: 256
+refinement:
+  updates: 500
+  learning_rate: 0.025
+  pde_weight: 0.00001
+  pde_points: 512
+  chunk_size: 256

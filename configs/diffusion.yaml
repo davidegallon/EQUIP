@@ -1,0 +1,28 @@
+architecture_config:
+  width: 128
+  heads: 8
+  depth: 6
+  position_frequencies: 6
+
+edm_config:
+  sigma_min: 0.002
+  sigma_max: 80.0
+  rho: 7.0
+  log_sigma_mean: -1.2
+  log_sigma_std: 1.2
+  ema_decay: 0.999
+
+training:
+  seed: 12345
+  epochs: 200
+  global_batch: 64
+  microbatch: 16
+  workers: 0
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  validate_every: 5
+  validation_seed: 961
+  validation_per_family: 30
+  checkpoint_every_steps: 250
+  log_every_steps: 50

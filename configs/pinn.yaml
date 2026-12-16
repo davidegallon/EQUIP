@@ -1,0 +1,20 @@
+# Independent two-output PINN per test case.
+width: 128
+depth: 4
+collocation: 2048
+steps: 30000
+timing_steps: 30000
+warmup_steps: 100
+decay_rate: 0.9
+decay_steps: 6000
+betas: [0.9, 0.999]
+eps: 1.0e-8
+learning_rate: 0.001
+pde_weight: 0.01
+families:
+  helmholtz: {pde_weight: 1.0e-6}
+  advection_diffusion: {learning_rate: 0.0003}
+  nonlinear_advection: {learning_rate: 0.0003}
+  poisson:
+    forward: {learning_rate: 0.0003, pde_weight: 0.1}
+    inverse: {learning_rate: 0.001, pde_weight: 0.001}

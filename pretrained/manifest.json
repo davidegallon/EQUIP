@@ -1,0 +1,67 @@
+{
+  "format_version": 1,
+  "families": [
+    "poisson",
+    "helmholtz",
+    "advection_diffusion",
+    "cubic_reaction",
+    "quadratic_cubic_reaction",
+    "nonlinear_advection"
+  ],
+  "coefficients": [
+    "ax",
+    "ay",
+    "bx",
+    "by",
+    "c",
+    "d",
+    "beta"
+  ],
+  "model_config": {
+    "grid_x": 256,
+    "grid_y": 256,
+    "patch_x": 8,
+    "patch_y": 8,
+    "regions_x": 16,
+    "regions_y": 16,
+    "latent_dim": 32,
+    "width": 160,
+    "heads": 8,
+    "encoder_depth": 4,
+    "stem_hidden": 32,
+    "decoder_self_depth": 1,
+    "decoder_cross_depth": 2,
+    "decoder_grid_x": 64,
+    "decoder_grid_y": 64,
+    "bandwidth_x_cells": 1.0,
+    "bandwidth_y_cells": 1.0,
+    "position_frequencies": 6,
+    "layernorm_eps": 1e-05
+  },
+  "architecture_config": {
+    "width": 128,
+    "heads": 8,
+    "depth": 6,
+    "position_frequencies": 6
+  },
+  "edm_config": {
+    "sigma_min": 0.002,
+    "sigma_max": 80.0,
+    "rho": 7.0,
+    "log_sigma_mean": -1.2,
+    "log_sigma_std": 1.2,
+    "ema_decay": 0.999
+  },
+  "training_checkpoint_sha256": {
+    "autoencoder": "24200289e3f83d0e35d227d3105c4447a54e538d249b2c60f0814fac08604dd8",
+    "diffusion": "a1d3841893f7667f277f360a76e2c542dca29ca6e0c4baecda8e3e87dbebfc21"
+  },
+  "autoencoder_epoch": 110,
+  "diffusion_epoch": 200,
+  "diffusion_weights": "ema",
+  "sha256": {
+    "autoencoder.pt": "88672b68f2249ad0631493bba8c719ea576dd9529e9f38c9b50adc861a9049e6",
+    "diffusion.pt": "39b149eec90740284c7772dfbac93c96ca971ea727d76c704fa5b12221191f01",
+    "normalization.json": "2e7cbf85d5695e67d1273c1f731bd74439bca0a96e130027d856d03d25768f46"
+  }
+}
